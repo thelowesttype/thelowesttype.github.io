@@ -122,6 +122,50 @@ phase-correlation stabilization failed: the moving elements are a black
 silhouette against a bright window with no trackable texture, and handheld camera
 motion was comparable in magnitude to the internal motion.
 
+## Livox Avia
+
+No Avia appears in the SWIR captures. This section is inference from published
+figures, included because the Avia is the clearest external evidence that Livox
+ships a two-prism Risley pair.
+
+Published by Livox (Avia User Manual v1.0, 2020.10, and the specs page):
+
+- Two selectable scan patterns. Non-repetitive: 70.4 degrees horizontal by 77.2
+  degrees vertical, denser at the center of the FOV, coverage increasing with
+  integration time. Repetitive: 70.4 degrees horizontal by 4.5 degrees vertical
+  (minimum; 6.8 degrees maximum), with a repeat cycle of about 0.1 s.
+- 905 nm, 240,000 points/s first or strongest return, up to 720,000 points/s on
+  triple return.
+- Beam divergence 0.28 degrees vertical by 0.03 degrees horizontal, identical to
+  the HAP's, suggesting a shared transceiver package.
+- The manual describes the mechanism only as "Livox's unique scanning
+  technology". The word prism does not appear in the manual or on the spec page.
+
+The argument that this is a Risley pair:
+
+1. The accumulated point cloud draws petals (a rosette) inside a near-circular
+   field. That is the signature of two rotating deflections summed at unequal
+   speeds. A spinning multi-channel head cannot produce it, and neither can a
+   single tilted mirror on one axis.
+2. The two published fields of view share an identical horizontal extent while
+   the vertical extent collapses by a factor of about seventeen. A Risley pair
+   does exactly this when only the relationship between the two rotors changes:
+   unequal speeds give the rosette, equal speeds in opposite directions cancel
+   the vertical components at every instant while the horizontal components add,
+   leaving a horizontal line sweep.
+3. The residual 4.5 to 6.8 degrees of vertical extent in repetitive mode is what
+   a slightly mismatched pair gives instead of a zero-height line. A perfectly
+   matched pair would collapse to zero.
+
+Third-party support: Inertial Labs, who integrate the Avia into mapping
+payloads, state that the Avia pattern "is obtained by using the Risley Prism
+Scanner". Brazeal, Wilkinson and Hochmair (Sensors 2021) model the older Livox
+Mid-40 as a two-wedge Risley pair producing a rosette in a circular field.
+
+Status: inference, better evidenced than the HAP reading because the pattern
+shape and both fields of view are first-party facts that one Risley pair
+explains in a single step. Still not a manufacturer statement and not a teardown.
+
 ## Livox Mid-360
 
 - 905 nm, Class 1, 360 x 59 degrees (-7 to +52), 200,000 points/s, 10 Hz, 40 m at
@@ -157,6 +201,11 @@ around, and here that is the rotating deflector.
   "rotating-mirror technology" while trade coverage (DVN, July 2022) describes a
   double-wedge prism structure. No manufacturer document states the mechanism for
   the HAP specifically, and no published teardown settles it.
+- **Two-prism reading of the Avia: inference, well evidenced.** The petal pattern
+  and both published fields of view are first-party facts, and one Risley pair
+  explains both in a single step. The word prism comes from third parties
+  (Inertial Labs) rather than from Livox. No Avia was captured on the SWIR
+  camera.
 - **Mid-360 second degree of freedom: inference only.** A single fixed tilt gives
   one circle at one elevation, so 59 degrees of vertical coverage with a
   non-repeating pattern requires elevation modulation. No source describes the
@@ -184,6 +233,7 @@ around, and here that is the rotating deflector.
 | `scan_prism.png` | Risley spiral, rosette, and the triple-prism rectangle |
 | `prism_scanning.mp4` | animation: how rotating wedges build each pattern |
 | `hap_aliasing.png` | real oscillation versus camera aliasing at 71.1 fps |
+| `scan_avia.png` | one Risley pair at unequal speeds versus equal and opposite, against the Avia's two published fields of view |
 | `mid360_anatomy.png` | Mid-360 deflector, rotor and dome |
 | `mid360_internals.mp4` | the Mid-360 rotor turning under the dome |
 | `scan_mid360.png` | one fixed tilt versus a modulated tilt (schematic) |
@@ -206,3 +256,10 @@ All paths are relative to `https://thelowesttype.github.io/blog/lidar-guts/`.
 5. Livox scanning pattern documentation.
    https://livox-wiki-en.readthedocs.io/en/latest/introduction/livox_scanning_pattern.html
 6. Driving Vision News, July 2022, on the HAP's double-wedge prism structure.
+7. Livox Avia User Manual V1.0, 2020.10, and Avia specifications.
+   https://www.livoxtech.com/avia/specs
+8. Inertial Labs, "The difference between scanning patterns".
+   https://inertiallabs.com/the-difference-between-scanning-patterns/
+9. R. G. Brazeal, B. E. Wilkinson and H. H. Hochmair, "A Rigorous Observation
+   Model for the Risley Prism-Based Livox Mid-40 Lidar Sensor", Sensors, vol. 21,
+   no. 14, 4722, 2021. https://doi.org/10.3390/s21144722

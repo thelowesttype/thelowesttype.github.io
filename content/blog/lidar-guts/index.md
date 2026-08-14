@@ -194,6 +194,34 @@ That failure is the reason the aliasing figure exists at all.
 </div>
 <br>
 
+## Livox Avia, where the trick is sold as a switch
+
+There was no Avia in front of our camera that night, so this section is reasoning rather than photography. It is here because the Avia does something that makes the counter-rotating pair a lot easier to believe.
+
+Leave an Avia running for a second or two and the accumulated points draw petals. A flower inside a nearly circular field, dense at the middle and thinning towards the rim. That is the rosette from earlier in this post. A spinning multi-channel head cannot draw that shape, and neither can a single tilted mirror on one axis. Two rotating deflections summed at unequal speeds can, and that is about the only thing that can.
+
+The part I find more convincing is on the spec sheet. The Avia ships two selectable scan patterns, and Livox publishes the field of view of both:
+
+- Non-repetitive: 70.4 degrees horizontal by 77.2 degrees vertical, denser in the middle, coverage building with integration time.
+- Repetitive: 70.4 degrees horizontal by 4.5 degrees vertical, opening to 6.8 at the widest, repeating about every 0.1 seconds.
+
+The horizontal number does not move. The vertical extent collapses by a factor of seventeen. Nothing about the optics has changed between those two rows of the table, because it is the same sensor with a setting flipped.
+
+That is precisely the behavior of a Risley pair when you change the relationship between the two rotors and nothing else. Unequal speeds give you the petals. Equal speeds in opposite directions make the vertical components of the two deflections cancel at every instant while the horizontal components add, and what survives is a beam sweeping a horizontal line. Same glass, same motors, different numbers going to the drivers.
+
+<br>
+<div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
+    <figure>
+        <img src="/blog/lidar-guts/scan_avia.png" class="center"></img>
+        <figcaption>One pair of wedges, two drive relationships. Dashed boxes are the Avia's published fields of view for its two modes. This is a mechanism schematic, not a reproduction of the shipped pattern.</figcaption>
+    </figure>
+</div>
+<br>
+
+Now the honest part. Livox does not use the word prism anywhere in the Avia manual or on the spec page. What they say is that the Avia "utilizes Livox's unique scanning technology", which tells you nothing. The mechanism identification comes from outside: Inertial Labs, who integrate the Avia into their mapping payloads, state plainly that the pattern "is obtained by using the Risley Prism Scanner", and there is peer reviewed work modeling the older Mid-40 as a two-wedge Risley pair producing exactly this rosette. The Avia also carries the same 0.28 by 0.03 degree beam divergence as the HAP, which suggests a shared transceiver package across the line.
+
+So I will say this much: the two-prism reading of the Avia rests on a published pattern shape, a published pair of fields of view that a Risley pair explains in one step, and third-party statements from people who ship the thing. It does not rest on a manufacturer statement or on a teardown. If somebody hands me an Avia and I get the SWIR camera back, that gap closes in about ten minutes.
+
 ## Mid-360: same philosophy, different steering element
 
 The Mid-360 also keeps its transceiver bolted down, so I expected the HAP's insides in a smaller can. It is not that at all.
@@ -299,3 +327,9 @@ We just happened to have the camera that shows you the wall.
 [4] Livox Mid-360 <a href="https://www.livoxtech.com/mid-360/specs" target="_blank">specifications</a> and <a href="https://www.livoxtech.com/mid-360/faq" target="_blank">FAQ</a>. Used for field of view, wavelength, point rate, frame rate, and the rotating mirror wording.
 
 [5] <a href="https://livox-wiki-en.readthedocs.io/en/latest/introduction/livox_scanning_pattern.html" target="_blank">Livox scanning pattern documentation</a>, for non-repetitive scanning and coverage against integration time.
+
+[6] Livox Avia User Manual V1.0, 2020.10, and the <a href="https://www.livoxtech.com/avia/specs" target="_blank">Avia specifications</a>. Used for both scan pattern fields of view, the 0.1 second repeat cycle, the 4.5 to 6.8 degree vertical range in repetitive mode, beam divergence, and the "unique scanning technology" wording.
+
+[7] Inertial Labs, <a href="https://inertiallabs.com/the-difference-between-scanning-patterns/" target="_blank">The difference between scanning patterns</a>. Third-party statement that the Avia pattern comes from a Risley prism scanner, and the table of what each speed and direction relationship draws.
+
+[8] R. G. Brazeal, B. E. Wilkinson and H. H. Hochmair, "A Rigorous Observation Model for the Risley Prism-Based Livox Mid-40 Lidar Sensor," Sensors, vol. 21, no. 14, 4722, 2021. <a href="https://doi.org/10.3390/s21144722" target="_blank">doi:10.3390/s21144722</a>

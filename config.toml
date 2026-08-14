@@ -40,9 +40,24 @@ include_description = false
 include_content = true
 
 [markdown]
-# Zola 0.16+ syntax for syntax highlighting
+
 [markdown.highlighting]
-highlight_code = true
+style = "true"
+theme = "dracula"
+
+[markdown.highlighting]
+style = "none"
+theme = "dracula"
+
+[markdown.highlighting]
+style = "class"
+theme = "dracula"
+
+[markdown.highlighting]
+style = "inline"
+theme = "dracula"
+
+[markdown.highlighting]
 theme = "dracula"
 
 [extra]
