@@ -40,24 +40,11 @@ include_description = false
 include_content = true
 
 [markdown]
-
-[markdown.highlighting]
-style = "true"
-theme = "dracula"
-
-[markdown.highlighting]
-style = "none"
-theme = "dracula"
-
-[markdown.highlighting]
-style = "class"
-theme = "dracula"
-
+# Zola 0.22 syntax for syntax highlighting.
+# `highlight_code` was removed; `style = "inline"` reproduces the old output
+# (inline color attributes) that the theme's SCSS expects.
 [markdown.highlighting]
 style = "inline"
-theme = "dracula"
-
-[markdown.highlighting]
 theme = "dracula"
 
 [extra]
