@@ -13,8 +13,7 @@ authors = ["Saksham"]
 lead = 'What happens when you point a camera that sees 905 nm at a room full of lidars'
 math = true
 +++
-
-A friend and I were testing a SWIR camera in the lab. Nothing serious. You get a new sensor, you point it at every object within arm's reach, you look at the screen, you say "huh", you move on to the next object.
+My friend [Samahith](https://in.linkedin.com/in/samahith) and I were testing a SWIR camera in the lab. Nothing serious. You get a new sensor, you point it at every object within arm's reach, you look at the screen, you say "huh", you move on to the next object.
 
 Then we pointed it at a lidar.
 
