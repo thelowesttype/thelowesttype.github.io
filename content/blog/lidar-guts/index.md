@@ -1,5 +1,5 @@
 +++
-title = "Lidar Disco - Looking at the guts of a lidar with a SWIR camera"
+title = "LiDARs see you but can you see them?"
 description = "A SWIR camera turned our lab into a lidar light show, and then into a night of figuring out how these sensors actually move light around"
 date = 2026-08-14T11:00:00-04:00
 updated = 2026-08-14T11:00:00-04:00
@@ -10,7 +10,7 @@ template = "blog/page.html"
 authors = ["Saksham"]
 
 [extra]
-lead = 'What happens when you point a camera that sees 905 nm at a room full of lidars'
+lead = 'What happens when you point a SWIR camera at a room full of lidars? LiDAR Disco?'
 math = true
 +++
 My friend [Samahith](https://in.linkedin.com/in/samahith) and I were testing a SWIR camera in the lab. Nothing serious. You get a new sensor, you point it at every object within arm's reach, you look at the screen, you say "huh", you move on to the next object.
