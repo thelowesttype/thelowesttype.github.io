@@ -30,7 +30,7 @@ So my aim in the team was to come up with a planning method which will be able t
 <br>
     <div style="text-align: center;">
         <figure>
-            <img src="/blog/multi-robo/multiple-robo.png" style="width: 100%"></img>
+            {{ article_image(file="multiple-robo.png", eager=true) }}
             <figcaption> Multiple Mobile Robots, Path Planning and Motion Coordination </figcaption>
         </figure>
     </div>
@@ -45,7 +45,7 @@ The following was how the arena on which testing was done looked like. The black
 <br>
 <div style="text-align: center;">
     <figure>
-        <img src="/blog/multi-robo/simple1.jpg" style="width: 100%"></img>
+        {{ article_image(file="simple1.jpg", original=true) }}
         <figcaption>Arena for testing</figcaption>
     </figure>
 </div>
@@ -69,7 +69,7 @@ Among the highly cited papers I found was one stuck out for the simplicity and t
 <br>
     <div style="text-align: center;">
         <figure>
-            <img src="/blog/multi-robo/Multirobot - Parker(1).png" style="width: 100%"></img>
+            {{ article_image(file="Multirobot - Parker(1).png") }}
             <figcaption>Coordination diagram for three robots. </figcaption>
         </figure>
     </div>
@@ -92,7 +92,7 @@ where, T<sub>i</sub> denotes time spent by each of the m agents to reach the goa
 <br>
     <div style="text-align: center;">
         <figure class="zoom-without-container" style="max-width: auto;">
-            <img src="/blog/multi-robo/combined.png" style="width: 100%"></img>
+            {{ article_image(file="combined.png") }}
             <figcaption>Simulation Results of Nomad 200 Robot</figcaption>
         </figure>
     </div>
@@ -129,7 +129,7 @@ is also going (x<sub>2</sub>,y<sub>2</sub>) &rarr; (x<sub>1</sub>,y<sub>1</sub>)
 <br>
     <div style="text-align: center;">
         <figure class="zoom-without-container" style="max-width: auto;">
-            <img src="/blog/multi-robo/before_After.png" style="width: 100%"></img>
+            {{ article_image(file="before_After.png") }}
             <figcaption>Before and After Collision Avoider</figcaption>
         </figure>
     </div>
@@ -139,7 +139,7 @@ Once collisions are detected in accordance to priority order between different a
 <br>
     <div style="text-align: center;">
         <figure class="zoom-without-container" style="max-width: auto;">
-            <img src="/blog/multi-robo/time.png" style="width: 100%"></img>
+            {{ article_image(file="time.png") }}
             <figcaption>Time Taken for Planning</figcaption>
         </figure>
     </div>
@@ -157,7 +157,7 @@ In future I want to talk about how the algorithum is exactly working and try to 
 <br>
     <div style="text-align: center;">
         <figure>
-            <img src="/blog/multi-robo/teaser.png" style="width: 100%"></img>
+            {{ article_image(file="teaser.png") }}
             <figcaption>Teaser Image</figcaption>
         </figure>
     </div>

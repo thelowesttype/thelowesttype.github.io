@@ -25,7 +25,7 @@ Motion planning is a term used in robotics for the process of breaking down the 
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/dwa-planner/dwa-traj.png" class="center"></img>
+        {{ article_image(file="dwa-traj.png", eager=true) }}
         <figcaption>Trajectory of robot moving through obstacles</figcaption>
     </figure>
 </div>
@@ -38,7 +38,7 @@ Whereas local planner considers only a small part of the entire model to make th
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/dwa-planner/occupancy-grid.png" class="center"></img>
+        {{ article_image(file="occupancy-grid.png") }}
         <figcaption>Occupancy Grid for given map</figcaption>
     </figure>
 </div>
@@ -49,7 +49,7 @@ All the approaches discussed above don't really take the limitations of the robo
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 80%; ">
     <figure>
-        <img src="/blog/dwa-planner/path-plotted.gif" class="center"></img>
+        {{ article_image(file="path-plotted.gif", original=true) }}
         <figcaption>Trajectory planned by DWA</figcaption>
     </figure>
 </div>
@@ -71,7 +71,7 @@ To be able to provide with motion plan within the limitation of the robot we nee
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 60%; ">
     <figure>
-        <img src="/blog/dwa-planner/kinematics_s.png" class="center"></img>
+        {{ article_image(file="kinematics_s.png", original=true) }}
         <figcaption>Kinematics of differential drive</figcaption>
     </figure>
 </div>
@@ -129,7 +129,7 @@ The way we introduce the dynamics of the robot is by limiting the velocity space
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/dwa-planner/possible-traj.gif" class="center"></img>
+        {{ article_image(file="possible-traj.gif", original=true) }}
         <figcaption>Possible Trajectories</figcaption>
     </figure>
 </div>
@@ -149,7 +149,7 @@ V_a = \bigg\lbrace(v,\omega) | v\le\sqrt{2\cdot dist(v,\omega)\cdot\dot{v_b}} \l
 $$
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/dwa-planner/possible-trajs-1.jpg" class="center"></img>
+        {{ article_image(file="possible-trajs-1.jpg", original=true) }}
         <figcaption>Admissible Trajectories (Note: The obstacle was in the middle)</figcaption>
     </figure>
 </div>
@@ -173,7 +173,7 @@ Amongst a set of given trajectory the one with highest <kbd>G(v,&#969;)</kbd> is
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 80%; ">
     <figure>
-        <img src="/blog/dwa-planner/plotted-traj.png" class="center"></img>
+        {{ article_image(file="plotted-traj.png") }}
         <figcaption>Robot's trajectory (green - admissible traj, red - selected traj)</figcaption>
     </figure>
 </div>
@@ -184,7 +184,7 @@ Amongst a set of given trajectory the one with highest <kbd>G(v,&#969;)</kbd> is
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 40%; ">
     <figure>
-        <img src="/blog/dwa-planner/heading.png" class="center"></img>
+        {{ article_image(file="heading.png") }}
         <figcaption>Kinematics of differential drive</figcaption>
     </figure>
 </div>

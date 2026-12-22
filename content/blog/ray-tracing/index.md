@@ -22,7 +22,7 @@ Here is a scene rendered by the engine
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/img_26min.png" class="center"></img>
+        {{ article_image(file="img_26min.png", eager=true) }}
         <figcaption>splashOfLife</figcaption>
     </figure>
 </div>
@@ -33,7 +33,7 @@ We can see the depth info of the scene by looking at the normal surface of the s
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/normalsL.png" class="center"></img>
+        {{ article_image(file="normalsL.png") }}
         <figcaption>splashOfLife.naked</figcaption>
     </figure>
 </div>
@@ -47,7 +47,7 @@ Things it can do as of now :
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/aliasing.png" class="center"></img>
+        {{ article_image(file="aliasing.png") }}
         <figcaption>Different levels of anti-aliasing</figcaption>
     </figure>
 </div>
@@ -58,7 +58,7 @@ Things it can do as of now :
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/img_albedo.gif" class="center"></img>
+        {{ article_image(file="img_albedo.gif", original=true) }}
         <figcaption>Normals of the surface</figcaption>
     </figure>
 </div>
@@ -69,7 +69,7 @@ Things it can do as of now :
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/samples.gif" class="center"></img>
+        {{ article_image(file="samples.gif", original=true) }}
         <figcaption>Comparision of renders with different sampling level</figcaption>
     </figure>
 </div>
@@ -80,7 +80,7 @@ Things it can do as of now :
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/diffusion method.gif" class="center"></img>
+        {{ article_image(file="diffusion method.gif", original=true) }}
         <figcaption>Lambertian diffusion</figcaption>
     </figure>
 </div>
@@ -91,7 +91,7 @@ Things it can do as of now :
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/gammaL.png" class="center"></img>
+        {{ article_image(file="gammaL.png") }}
         <figcaption>Gamma Correction</figcaption>
     </figure>
 </div>
@@ -103,7 +103,7 @@ Things it can do as of now :
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/tempratureLabled.png" class="center"></img>
+        {{ article_image(file="tempratureLabled.png") }}
         <figcaption>Gamma Correction</figcaption>
     </figure>
 </div>
@@ -114,7 +114,7 @@ Things it can do as of now :
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/img.png" class="center"></img>
+        {{ article_image(file="img.png") }}
         <figcaption>Aluminium with pure reflection </figcaption>
     </figure>
 </div>
@@ -123,7 +123,7 @@ Things it can do as of now :
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/img3.png" class="center"></img>
+        {{ article_image(file="img3.png") }}
         <figcaption>Aluminium with brushed reflection</figcaption>
     </figure>
 </div>
@@ -135,7 +135,7 @@ Will be implementing transparent material soon. Long way to go, strap on major!
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/ray-tracing/img.jpg" class="center"></img>
+        {{ article_image(file="img.jpg", original=true) }}
         <figcaption>Blank canvas up ahead</figcaption>
     </figure>
 </div>

@@ -16,7 +16,7 @@ math = true
 
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/server-setup/car-and-server.jpg" class="center"></img>
+        {{ article_image(file="car-and-server.jpg", max_width=1600, eager=true) }}
         <figcaption>Guess which costs more the vehicle or the server?</figcaption>
     </figure>
 </div>

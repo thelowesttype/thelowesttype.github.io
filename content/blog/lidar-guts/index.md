@@ -45,7 +45,7 @@ Here is the shot that made us stop laughing and start reading manuals:
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/swir_scene.jpg" class="center"></img>
+        {{ article_image(file="swir_scene.jpg", original=true) }}
         <figcaption>A face and a room lit by nothing except lidar. Each row of dashes is one laser channel, each dash is one firing.</figcaption>
     </figure>
 </div>
@@ -75,7 +75,7 @@ It has 32 laser and detector pairs. Each pair is aimed at its own fixed elevatio
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/velodyne_anatomy.png" class="center"></img>
+        {{ article_image(file="velodyne_anatomy.png") }}
         <figcaption>The VLP-32C through the SWIR camera. That bright horizontal streak inside the transmit aperture is the 903 nm diode bar itself, glowing.</figcaption>
     </figure>
 </div>
@@ -101,7 +101,7 @@ The row spacing is not uniform either, which I initially assumed was a perspecti
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/scan_velodyne.png" class="center"></img>
+        {{ article_image(file="scan_velodyne.png") }}
         <figcaption>Left, the 32 fixed elevations from the manual. Right, the gap to the next channel, which collapses near zero degrees.</figcaption>
     </figure>
 </div>
@@ -116,7 +116,7 @@ The transmitter and receiver do not move at all. The manual is direct about it, 
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/hap_anatomy.png" class="center"></img>
+        {{ article_image(file="hap_anatomy.png") }}
         <figcaption>HAP internals. The notched rim around the large element is the giveaway.</figcaption>
     </figure>
 </div>
@@ -127,7 +127,7 @@ That notched rim is what let us pin down the mechanism. Livox has a paper, writt
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/hap_vs_paper.png" class="center"></img>
+        {{ article_image(file="hap_vs_paper.png") }}
         <figcaption>Our capture next to the paper's figures. Top row is the hardware, bottom row is the scanning recipe.</figcaption>
     </figure>
 </div>
@@ -149,7 +149,7 @@ The physics here is small and elegant. A wedge prism deflects a beam by a fixed 
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/scan_prism.png" class="center"></img>
+        {{ article_image(file="scan_prism.png") }}
         <figcaption>Two wedges at 7294 and 6664 rpm give the spiral. At 7294 and -4664 rpm the same pair gives the rosette. Add a slow third wedge and the whole thing becomes a rectangle.</figcaption>
     </figure>
 </div>
@@ -172,7 +172,7 @@ The second one is our fault. Those rotors do not reciprocate, they spin, and the
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/hap_aliasing.png" class="center"></img>
+        {{ article_image(file="hap_aliasing.png") }}
         <figcaption>Left, apparent rotor rate against true rate at 71.1 fps, with the sawtooth of doom. Middle, what the camera samples out of a 122 Hz rotor. Right, the deflection sum that oscillates for real.</figcaption>
     </figure>
 </div>
@@ -211,7 +211,7 @@ That is precisely the behavior of a Risley pair when you change the relationship
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/scan_avia.png" class="center"></img>
+        {{ article_image(file="scan_avia.png") }}
         <figcaption>One pair of wedges, two drive relationships. Dashed boxes are the Avia's published fields of view for its two modes. This is a mechanism schematic, not a reproduction of the shipped pattern.</figcaption>
     </figure>
 </div>
@@ -230,7 +230,7 @@ Under the transparent dome there is a black rotor on the vertical axis, capped w
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/mid360_anatomy.png" class="center"></img>
+        {{ article_image(file="mid360_anatomy.png") }}
         <figcaption>Mid-360 internals. The bright blob on the rotor's flank is 905 nm leaving the assembly.</figcaption>
     </figure>
 </div>
@@ -254,7 +254,7 @@ Where it stops being clean is the vertical. A single fixed tilt gives you exactl
 <br>
 <div style="display: block; margin-left: auto; margin-right: auto; width: 100%; ">
     <figure>
-        <img src="/blog/lidar-guts/scan_mid360.png" class="center"></img>
+        {{ article_image(file="scan_mid360.png") }}
         <figcaption>Left, what one fixed tilt buys you. Right, a schematic of what tilt modulation would look like. The right panel is my inference, not a teardown.</figcaption>
     </figure>
 </div>

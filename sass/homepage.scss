@@ -41,9 +41,10 @@ body { color: #d2d2d2; }
 
 .hero-inner {
   @extend %page-column;
+  max-width: 1040px;
   display: flex;
   align-items: flex-start;
-  gap: 3rem;
+  gap: clamp(1.5rem, 4vw, 3rem);
 
   @media (max-width: 680px) {
     flex-direction: column;
@@ -109,10 +110,30 @@ body { color: #d2d2d2; }
   }
 
   .hero-tagline {
-    margin: 0.25rem 0 1rem;
+    margin: 0.25rem 0 1.25rem;
+    color: $dark-link;
     font-size: 1rem;
-    font-weight: 600;
-    opacity: 0.85;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+
+    strong {
+      font-size: 1.12em;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    // The terminal theme uses a wider, fixed-pitch face.
+    body.light & {
+      color: #fefe54;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 681px) and (max-width: 1010px) {
+      font-size: 0.9375rem;
+    }
   }
 
   .hero-bio-text {
@@ -137,6 +158,33 @@ body { color: #d2d2d2; }
     gap: 0.35rem;
     text-underline-offset: 3px;
     svg { flex-shrink: 0; }
+  }
+}
+
+@keyframes about-jiggle {
+  20% { rotate: -5deg; }
+  45% { rotate: 4deg; }
+  70% { rotate: -2deg; }
+  90% { rotate: 1deg; }
+}
+
+@media (hover: hover) {
+  body:has(#heroPhoto:hover, .hero-name:hover) {
+    header .nav-link[href$="/aboutme/"],
+    .hero-socials a[href="/aboutme/"] {
+      font-weight: 700;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  header .nav-link[href$="/aboutme/"] {
+    transition: scale 160ms ease-out;
+  }
+
+  body:has(#heroPhoto:hover, .hero-name:hover) header .nav-link[href$="/aboutme/"] {
+    scale: 1.12;
+    animation: about-jiggle 440ms ease-in-out;
   }
 }
 

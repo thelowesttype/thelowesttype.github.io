@@ -1,0 +1,20 @@
+{% macro card(path, title) %}
+  {# Cards are 220px square on desktop and span the column on narrow screens. #}
+  {% set meta = get_image_metadata(path=path) %}
+  {% if path is ending_with(".png") %}
+    {# Small diagrams keep their original pixels, including text and line art. #}
+    {% set figure = resize_image(path=path, width=meta.width, op="fit_width", format="webp") %}
+    <img src="{{ figure.url }}" alt="{{ title }}" loading="lazy" />
+  {% elif meta.width >= 440 and meta.height >= 440 %}
+    {% set thumb = resize_image(path=path, width=440, height=440, op="fill", format="webp", quality=90) %}
+    <img src="{{ thumb.url }}"
+         {% if meta.width >= 1200 and meta.height >= 1200 %}
+           {% set large = resize_image(path=path, width=1200, height=1200, op="fill", format="webp", quality=90) %}
+           srcset="{{ thumb.url }} 440w, {{ large.url }} 1200w"
+           sizes="(max-width: 680px) calc(100vw - 5rem), 220px"
+         {% endif %}
+         alt="{{ title }}" loading="lazy" />
+  {% else %}
+    <img src="{{ path }}" alt="{{ title }}" loading="lazy" />
+  {% endif %}
+{% endmacro card %}

@@ -50,7 +50,15 @@ window.ABOUT_VIDEO_AT = 101;  {# video disabled — set above slider range #}
        data-hide="{{ popup.hide | default(value=101) }}"
        {% if popup.flicker %}data-flicker="true"{% endif %}
        {% if not popup.fullscreen %}style="{% if popup.top %}top:{{ popup.top }};{% endif %}{% if popup.right %}right:{{ popup.right }};{% endif %}{% if popup.bottom %}bottom:{{ popup.bottom }};{% endif %}{% if popup.left %}left:{{ popup.left }};{% endif %}"{% endif %}>
-    <img src="/{{ popup.src }}"
+    {% if popup.src is ending_with(".png") and not popup.fullscreen %}
+      {% set max_width = popup.width | default(value=320) %}
+      {% set image = resize_image(path=popup.src, width=max_width * 2, height=2000, op="fit", format="webp", quality=92) %}
+      {% set src = image.url %}
+    {% else %}
+      {% set image = get_image_metadata(path=popup.src) %}
+      {% set src = "/" ~ popup.src %}
+    {% endif %}
+    <img data-src="{{ src }}" width="{{ image.width }}" height="{{ image.height }}"
          {% if not popup.fullscreen %}style="width: clamp(100px, 32vw, {{ popup.width | default(value=320) }}px)"{% endif %}
          alt="">
   </div>

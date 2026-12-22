@@ -1,0 +1,24 @@
+{# Keep figures at their original resolution and use lossless WebP by default.
+   Use original=true for animations or formats the encoder can't handle. #}
+{% if file is starting_with("/") %}
+  {% set path = file %}
+{% else %}
+  {% set path = page.path ~ file %}
+{% endif %}
+{% set meta = get_image_metadata(path=path) %}
+{% if original %}
+  {% set src = get_url(path=path) %}
+{% elif max_width %}
+  {% set large = resize_image(path=path, width=max_width, op="fit_width", format="webp", quality=92) %}
+  {% set small = resize_image(path=path, width=800, op="fit_width", format="webp", quality=92) %}
+  {% set src = large.url %}
+{% else %}
+  {% set image = resize_image(path=path, width=meta.width, op="fit_width", format="webp") %}
+  {% set src = image.url %}
+{% endif -%}
+<img src="{{ src }}" alt="{{ alt | default(value='') }}"
+     {% if small %}srcset="{{ small.url }} 800w, {{ large.url }} {{ large.width }}w"
+     sizes="(max-width: 860px) 100vw, {{ display_width | default(value=700) }}px"{% endif %}
+     width="{{ meta.width }}" height="{{ meta.height }}"
+     class="{{ class | default(value='center') }}" style="width:{{ width | default(value='100%') }};height:auto;{{ style | default(value='') }}"
+     {% if not eager %}loading="lazy"{% endif %}>

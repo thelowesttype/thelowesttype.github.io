@@ -3,10 +3,17 @@ title = "The Lowest Type"
 
 [extra]
 # ── Hero section text ──────────────────────────────────────────────────────────
-# Edit these two fields to update the homepage hero without touching templates.
-hero_tagline = "I teach metal and sand how to understand space"
+# Portrait click sequence, in static/img/viz/ (without the .png suffix).
+hero_layers = [
+    "attn_layer_02", "attn_layer_04", "attn_layer_06", "attn_layer_08",
+    "attn_layer_10", "attn_layer_12", "attn_layer_14", "attn_layer_16", "attn_layer_22",
+    "pca_layer_00", "pca_layer_02", "pca_layer_04", "pca_layer_06",
+    "pca_layer_08", "pca_layer_10", "pca_layer_12", "pca_layer_14",
+    "pca_layer_16", "pca_layer_18", "pca_layer_20", "pca_layer_22",
+]
+hero_tagline = "I teach metal and sand to ***understand*** and ***remember*** space over a ***long horizon***."
 hero_bio = '''
-I'm <strong>Saksham</strong>. Currently I spend my days at CMU's AIRLab watching highly educated metal boxes have existential breakdowns in the mud.
+I'm <strong class="hero-name">Saksham</strong>. Currently I spend my days at CMU's AIRLab watching highly educated metal boxes have existential breakdowns in the mud.
 When I’m not acting as a couples counselor for sensors and actuators, I am either swimming, cycling, or making some animations!
 <p>
 <p>

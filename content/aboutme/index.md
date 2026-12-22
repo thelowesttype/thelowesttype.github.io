@@ -152,7 +152,7 @@ text = "I teach robots how to understand space: how to perceive it, reason about
 # Landscape AR=0.56: at 400px wide → h=225px. Safe in corner.
 # Hides before "demo looked good" era so it doesn't linger into cynicism phase.
 [[extra.popups]]
-src    = "gifs/copernicus_drive.gif"
+src    = "gifs/copernicus_drive.webp"
 show   = 25
 hide   = 33
 bottom = "80px"
@@ -163,7 +163,7 @@ jiggle = true
 # fly-RL — offroad vehicle exploring by itself = learning by contact, not labeled data.
 # Flies across so no fixed corner conflict with copernicus BL.
 [[extra.popups]]
-src     = "gifs/automind.gif"
+src     = "gifs/automind.webp"
 show    = 32
 hide    = 44
 bottom  = "100px"
@@ -172,9 +172,9 @@ animate = "fly-rl"
 
 # TR — "ok wow" at *understanding should be earned, not inherited* — the thesis.
 # Square 2407×2407: width=240 → h=240px (was 480 → 480px tall, a monster).
-# me.gif TR(h=240) + cow_meme BR(h=319) = 559px ≤ 720. 181px gap. Safe.
+# me.webp TR(h=240) + cow_meme BR(h=319) = 559px ≤ 720. 181px gap. Safe.
 [[extra.popups]]
-src    = "gifs/me.gif"
+src    = "gifs/me.webp"
 show   = 38
 hide   = 52
 top    = "80px"
@@ -184,7 +184,7 @@ bounce = true
 jiggle = true
 
 # BR — "working hard or hardly working?" while the combined-problem thesis is argued.
-# Portrait AR=1.33: width=240 → h=319px. Bottom corner, well below me.gif TR.
+# Portrait AR=1.33: width=240 → h=319px. Bottom corner, well below me.webp TR.
 [[extra.popups]]
 src    = "gifs/cow_meme.png"
 show   = 44
@@ -226,10 +226,10 @@ jiggle = true
 
 # TR — police robot at "annotate every surface" / "I am NOT the candidate who maintains"
 # Police = compliance checking. No flicker — too early for that.
-# Clean TR handoff: me.gif hides at 52, cop enters at 63.
+# Clean TR handoff: me.webp hides at 52, cop enters at 63.
 # Square AR=1.0: width=280 → h=282px. Safe in corner alone at TR.
 [[extra.popups]]
-src    = "gifs/cop_police.gif"
+src    = "gifs/cop_police.webp"
 show   = 63
 hide   = 75
 top    = "80px"
@@ -238,10 +238,10 @@ width  = 280
 jiggle = true
 
 # BL — "ok wow" at the actual ask: ^looking for the lab where this is the priority^
-# Clean BL handoff: caught_in hides at 70, me.gif enters at 71.
-# At 71-75: cop_police TR + me.gif BL — a good diagonal pair.
+# Clean BL handoff: caught_in hides at 70, me.webp enters at 71.
+# At 71-75: cop_police TR + me.webp BL — a good diagonal pair.
 [[extra.popups]]
-src    = "gifs/me.gif"
+src    = "gifs/me.webp"
 show   = 71
 hide   = 81
 bottom = "80px"
@@ -282,9 +282,9 @@ jiggle = true
 
 # BL — drones gif enters as "^HIRE ME.^ drone navigates without GPS" approaches.
 # Replaces fullscreen. Landscape AR=0.78: width=360 → h=281px.
-# Clean BL handoff: me.gif #2 hides at 81, drones enters at 82.
+# Clean BL handoff: me.webp #2 hides at 81, drones enters at 82.
 [[extra.popups]]
-src    = "gifs/drones_text.gif"
+src    = "gifs/drones_text.webp"
 show   = 77
 hide   = 91
 bottom = "80px"
@@ -322,7 +322,7 @@ animate = "fly-lr"
 # Landscape AR=0.76: width=380 → h=290px. Clean TR handoff: meow hides at 88.
 # lidar TR(290) + cop_police BR(282) = 572px. 156px gap. Safe.
 [[extra.popups]]
-src    = "gifs/lidar_points_me.gif"
+src    = "gifs/lidar_points_me.webp"
 show   = 91
 hide   = 97
 top    = "80px"
@@ -333,7 +333,7 @@ jiggle = true
 # BR — police enforcing "HIRE ME OR THE QUADRUPED DELIVERS YOUR MAIL FOREVER."
 # Flicker NOW appropriate — late game. Clean BR handoff: you_quad hides at 91.
 [[extra.popups]]
-src     = "gifs/cop_police.gif"
+src     = "gifs/cop_police.webp"
 show    = 91
 bottom  = "80px"
 right   = "1rem"

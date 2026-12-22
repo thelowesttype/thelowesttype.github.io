@@ -50,7 +50,7 @@ To just show off the ability of site let's try few things shall we?<br>
     $$
 4. Images?<br>
     <div style="text-align: center;">
-    <img src="/blog/hello/me2.png" style="width: 75%"></img>
+    {{ article_image(file="me2.png", max_width=1600, width="75%") }}
     </div>
 
 Oh don't forget to press the terminal button on the top for some **nice** suprise. <br> <br>

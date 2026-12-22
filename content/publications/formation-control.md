@@ -45,9 +45,9 @@ Drone swarms and multi-robot teams need to hold a precise geometric shape even w
 <h2 class="paper-section-title">Method</h2>
 
 <div class="paper-section">
-<img src="/img/papers/told/framework.png"
-     alt="TOLD framework overview"
-     style="width:100%;border-radius:4px;margin-top:1.25rem;">
+<a href="/img/papers/told/framework.png" title="Open full-resolution framework diagram">
+{{ article_image(file="/img/papers/told/framework.png", max_width=2400, display_width=812, alt="TOLD framework overview", style="border-radius:4px;margin-top:1.25rem;") }}
+</a>
 </div>
 
 <p style="font-size:0.9rem;color:#777;margin:0 0 1.5rem;line-height:1.6;">

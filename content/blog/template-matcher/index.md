@@ -19,7 +19,7 @@ Another algorithm explored was *feature-matching*. This ticked all the boxes. It
 As you can see in the following image:<br>
     <div style="text-align: center;">
         <figure>
-            <img class="zoom-without-container" src="/blog/template-matcher/fast_false.png" style="width: 100%"></img>
+            {{ article_image(file="fast_false.png", class="zoom-without-container", eager=true) }}
             <figcaption>Feature Matching</figcaption>
         </figure>
     </div>
@@ -28,7 +28,7 @@ It picks up the features on the object which are too reliant on having that *exa
 Hence, I end up with FFT based template matching technique. For this, I used these papers as my basis [1], [2].<br>
 The architecture discussed in the papers had a higher runtime so it had to be optimized. I took only the bare bones of the architecture explained in the paper and applying filters and calculations which were less intensive. Allowing the algorithm to reach the set parameter.<br><br>
     <div style="text-align: center;">
-    <img src="/blog/template-matcher/meme1.png" style="width: 40%"></img>
+    {{ article_image(file="meme1.png", width="40%") }}
     </div>
 
 ## Let's look at the technique:
@@ -104,7 +104,7 @@ Now, we can get both angle and scale by which the live image correlates to the m
 <br>
 <div style="text-align: center;">
     <figure>
-        <img class="zoom-without-container" src="/blog/template-matcher/Template.png" style="width: 100%"></img>
+        {{ article_image(file="Template.png", original=true, class="zoom-without-container") }}
         <figcaption>Template rotated to match the angle of an object in the live feed</figcaption>
     </figure>
 </div>
@@ -114,7 +114,7 @@ Now, we can get both angle and scale by which the live image correlates to the m
 Here, I am just giving you a brief of the whole algorithm and major steps involved in it. Readers are encouraged to read more about it by themselves through research papers.<br>
 <div style="text-align: center;">
     <figure>
-        <img class="zoom-without-container" src="/blog/template-matcher/flow.png" style="width: 100%"></img>
+        {{ article_image(file="flow.png", class="zoom-without-container") }}
         <figcaption>Algorithm Flow</figcaption>
     </figure>
 </div>
@@ -123,7 +123,7 @@ Here, I am just giving you a brief of the whole algorithm and major steps involv
 Due to changes in lighting for our setup, we had to add a filter to keep the exposure almost similar throughout the day.
 <div style="text-align: center;">
     <figure style="max-width: 800px;">
-        <img class="zoom-without-container" src="/blog/template-matcher/algo1.png" style="width: 100%"></img>
+        {{ article_image(file="algo1.png", class="zoom-without-container") }}
         <figcaption>Filter Application</figcaption>
     </figure>
 </div>
@@ -133,7 +133,7 @@ The algorithm is basically to smooth out the border of the image to get rid of t
 
 <div style="text-align: center;">
     <figure style="max-width: 800px;">
-        <img class="zoom-without-container" src="/blog/template-matcher/algo2.png" style="width: 100%"></img>
+        {{ article_image(file="algo2.png", class="zoom-without-container") }}
         <figcaption>Apodization Process - Live Image</figcaption>
     </figure>
 </div>
@@ -142,7 +142,7 @@ The algorithm is basically to smooth out the border of the image to get rid of t
 
 <div style="text-align: center;">
     <figure style="max-width: 800px;">
-        <img class="zoom-without-container" src="/blog/template-matcher/algo3.png" style="width: 100%"></img>
+        {{ article_image(file="algo3.png", class="zoom-without-container") }}
         <figcaption>DFT</figcaption>
     </figure>
 </div>
@@ -152,7 +152,7 @@ The algorithm is basically to smooth out the border of the image to get rid of t
 The yellow region means 1.0 and the purple region means 0.0
 <div style="text-align: center;">
     <figure>
-        <img class="zoom-without-container" src="/blog/template-matcher/algo4.png" style="width: 100%"></img>
+        {{ article_image(file="algo4.png", class="zoom-without-container") }}
         <figcaption>Filter Function</figcaption>
     </figure>
 </div>
@@ -162,7 +162,7 @@ After applying it to the image this is what you get,
 <br>
 <div style="text-align: center;">
     <figure style="max-width: 800px;">
-        <img class="zoom-without-container" src="/blog/template-matcher/algo5.png" style="width: 100%"></img>
+        {{ article_image(file="algo5.png", class="zoom-without-container") }}
         <figcaption>Result</figcaption>
     </figure>
 </div>
@@ -171,7 +171,7 @@ After applying it to the image this is what you get,
 As mentioned in the Algorithm section instead of just Polar-Transformation we actually need log-polar transform.
 <div style="text-align: center;">
     <figure style="max-width: 800px;">
-        <img class="zoom-without-container" src="/blog/template-matcher/algo6.png" style="width: 100%"></img>
+        {{ article_image(file="algo6.png", class="zoom-without-container") }}
         <figcaption>Log-Polar Transform of DFT</figcaption>
     </figure>
 </div>
@@ -181,7 +181,7 @@ As mentioned in the Algorithm section instead of just Polar-Transformation we ac
 You can notice a small dot almost in the centre of the image. That dot is a unit function denoting the angle and scale with which the live image has changed as compared to the template.
 <div style="text-align: center;">
     <figure style="max-width: 650px;">
-        <img class="zoom-without-container" src="/blog/template-matcher/algo7.png" style="width: 100%"></img>
+        {{ article_image(file="algo7.png", class="zoom-without-container") }}
         <figcaption>Cross Power Spectrum</figcaption>
     </figure>
 </div>

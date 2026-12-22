@@ -349,6 +349,15 @@
       var isVisible  = p.classList.contains('visible');
       var isHiding   = p.classList.contains('is-hiding');
 
+      // Give the next popup a head start without fetching the whole sequence.
+      if (val >= show - 5 && val < hide) {
+        var image = p.querySelector('img[data-src]');
+        if (image) {
+          image.src = image.dataset.src;
+          delete image.dataset.src;
+        }
+      }
+
       if (!shouldShow) {
         // Reset dismissed state when slider leaves the popup's range
         delete p.dataset.dismissed;
